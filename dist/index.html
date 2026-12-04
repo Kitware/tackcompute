@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121415">
+  <meta name="description" content="Explore simulation meshes and fields with tack.dataset. Extract surfaces, trace flow, and analyze high-order and distributed data on CPUs and GPUs.">
+  <title>Tack — Scientific datasets on CPUs and GPUs</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#main" aria-label="Tack home"><img src="assets/mark.svg" alt="" width="37" height="37">tack</a>
+    <nav aria-label="Main navigation">
+      <a href="#dataset">Dataset</a><a href="#core">Compute core</a><a href="#examples">Examples</a><a href="https://kitware.github.io/tack/">Docs</a>
+      <a class="git-link" href="https://github.com/Kitware/tack"><svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.50.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.88 2.34.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.5v2.32c0 .22.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="eyebrow"><span class="keyline"></span> Scientific computing in Python</p>
+        <h1 id="headline">See inside<br><em>your mesh.</em></h1>
+        <p class="lead">Work with the mesh and fields your solver produces. Use <code>tack.dataset</code> to extract surfaces, trace flow, and measure flux on the CPU or GPU that holds your data.</p>
+        <div class="actions"><a class="button primary" href="#dataset">Explore tack.dataset</a><a class="button secondary" href="#examples">Explore examples</a></div>
+      </div>
+      <figure class="specimen">
+        <div class="plate">
+          <span class="cross tl" aria-hidden="true"></span><span class="cross tr" aria-hidden="true"></span>
+          <span class="cross bl" aria-hidden="true"></span><span class="cross br" aria-hidden="true"></span>
+          <img id="surface-image" src="assets/gyroid-zero.webp" width="1200" height="900" alt="Orange triangulated gyroid surface with interconnected passages through the volume." fetchpriority="high">
+        </div>
+        <figcaption>
+          <div aria-live="polite"><strong>Gyroid isosurface</strong><span id="surface-count">20,280 triangles · level 0</span></div>
+          <div class="level-controls" role="group" aria-label="Choose a field value for the isosurface" hidden>
+            <span>Level</span>
+            <button type="button" data-level="low" aria-pressed="false">−0.7</button>
+            <button type="button" data-level="zero" aria-pressed="true">0</button>
+            <button type="button" data-level="high" aria-pressed="false">+0.7</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="examples section" id="examples">
+    <div class="wrap">
+      <p class="eyebrow"><span class="keyline"></span> Dataset gallery</p>
+      <div class="section-head"><h2>What does the mesh reveal?</h2><a class="text-link" href="https://kitware.github.io/tack/latest/vis-guide/gallery/">Browse the filter gallery</a></div>
+      <div class="cards">
+        <a class="card" href="https://kitware.github.io/tack/latest/vis-guide/gallery/#clip">
+          <div class="card-image polyhedra"><img src="assets/polyhedra.webp" alt="A spherical cut exposes the interior of a mesh of extruded Voronoi cells." loading="lazy"></div>
+          <p class="eyebrow">Polyhedral meshes</p><h3>Cut into a volume</h3><p>Carve a sphere out of a mesh of many-sided cells. The exposed surface carries the scalar field from the original volume.</p>
+        </a>
+        <a class="card" href="https://kitware.github.io/tack/latest/vis-guide/mfem-gallery/#elasticity">
+          <div class="card-image beam"><img src="assets/beam.webp" alt="A colored beam bends away from the wireframe of its undeformed mesh." loading="lazy"></div>
+          <p class="eyebrow">Finite elements</p><h3>A beam under load</h3><p>Bring an MFEM elasticity solution into Tack. Warp the mesh by its displacement to see where the beam bends.</p>
+        </a>
+        <a class="card" href="https://kitware.github.io/tack/latest/vis-guide/gallery/#streamlines">
+          <div class="card-image flow"><img src="assets/flow.webp" alt="Colored streamlines spiral through a three-dimensional mesh." loading="lazy"></div>
+          <p class="eyebrow">Field visualization</p><h3>Inside a vector field</h3><p>Follow 25 seeds through a swirling flow. Adaptive integration traces each path through a high-order field.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="framework section" id="dataset">
+    <div class="wrap split">
+      <div class="section-copy"><p class="eyebrow"><span class="keyline"></span> tack.dataset</p>
+        <h2>125 cells.<br>A cubic field.</h2>
+        <p>The gyroid above starts with 125 hexahedra. A continuous cubic field stores 4,096 coefficients on that mesh. Tack evaluates the field inside each cell to find the surface at the chosen level.</p>
+        <p>Change the level above and the tunnels open or narrow. The mesh and its field stay the same.</p>
+        <a class="text-link" href="assets/gyroid.py" download>Download the Python example</a>
+      </div>
+      <div class="editor">
+        <div class="editor-bar"><span><span class="file-icon" aria-hidden="true">&lt;/&gt;</span> gyroid.py</span><span>Python</span></div>
+        <pre><code><span class="keyword">import</span> math
+<span class="keyword">import</span> tack
+<span class="keyword">import</span> tack.dataset <span class="keyword">as</span> td
+
+<span class="deco">@tack.func</span>
+<span class="keyword">def</span> <span class="fn">gyroid</span>(x):
+    <span class="keyword">return</span> (tack.sin(x[<span class="num">0</span>]) * tack.cos(x[<span class="num">1</span>])
+          + tack.sin(x[<span class="num">1</span>]) * tack.cos(x[<span class="num">2</span>])
+          + tack.sin(x[<span class="num">2</span>]) * tack.cos(x[<span class="num">0</span>]))
+
+width = <span class="num">2.5</span> * math.pi
+volume = td.uniform_grid(
+    (<span class="num">6</span>, <span class="num">6</span>, <span class="num">6</span>), origin=(-width / <span class="num">2</span>,) * <span class="num">3</span>,
+    spacing=(width / <span class="num">5</span>,) * <span class="num">3</span>)
+space = td.H1(volume, order=<span class="num">3</span>)
+volume.fields[<span class="string">"g"</span>] = td.interpolate(volume, gyroid, space)
+surface = td.contour(volume, <span class="string">"g"</span>, <span id="code-level" class="num">0.0</span>, subdivision=<span class="num">8</span>)</code></pre>
+      </div>
+    </div>
+  </section>
+  <section class="data section">
+    <div class="wrap split">
+      <div class="section-copy"><p class="eyebrow"><span class="keyline"></span> The data model</p><h2>Keep the physics<br>on the mesh.</h2>
+      <p>A Tack dataset brings together the cells, their geometry, and the fields defined on them. Each field carries its function space, so a filter knows how to evaluate it between samples.</p>
+      <a class="text-link" href="https://kitware.github.io/tack/latest/data/">Explore the data model</a></div>
+      <div class="capabilities">
+        <div><h3>Preserve curved geometry and jumps</h3><p>Keep a curved element’s shape, a continuous pressure field, or a discontinuity between neighboring cells. Tack represents geometry and solution fields at their own polynomial orders.</p><a class="text-link" href="https://kitware.github.io/tack/latest/data/higher-order/">Explore high-order fields</a></div>
+        <div><h3>Account for what crosses a face</h3><p>A finite-volume solver stores density in cells and flux on their faces. Use those face values to compute net outflow and check the balance cell by cell, with physical units.</p><a class="text-link" href="https://kitware.github.io/tack/latest/visualization/finite-volume/">Follow a flux calculation</a></div>
+        <div><h3>Ask for a quantity the solver didn’t save</h3><p>Derive vorticity from a velocity field or combine fields in a unit-checked expression. The expression compiles to a Tack kernel on the dataset’s device.</p><a class="text-link" href="https://kitware.github.io/tack/dev/visualization/expressions/">Explore field expressions</a></div>
+        <div><h3>Analyze data in place and in pieces</h3><p>Wrap the solver’s arrays on their device. When a mesh spans blocks or MPI ranks, ownership and ghost layers let distributed filters probe across boundaries and count shared values once.</p><a class="text-link" href="https://kitware.github.io/tack/latest/visualization/over-pieces/">Explore partitioned datasets</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="framework core section" id="core">
+    <div class="wrap split">
+      <div class="section-copy"><p class="eyebrow"><span class="keyline"></span> tack-core</p><h2>The kernels behind the filters.</h2>
+        <p>Tack’s dataset filters are written in Python on top of its compute core. You can use the same <code>@tack.kernel</code> decorator to write your own parallel operations.</p>
+        <p>Here one kernel places 65,536 points on a knot. Change the winding numbers to see three shapes from the same code.</p>
+        <a class="text-link" href="https://kitware.github.io/tack/latest/core/">Explore the compute core</a>
+      </div>
+      <figure class="specimen core-specimen">
+        <div class="plate">
+          <span class="cross tl" aria-hidden="true"></span><span class="cross tr" aria-hidden="true"></span>
+          <span class="cross bl" aria-hidden="true"></span><span class="cross br" aria-hidden="true"></span>
+          <img id="knot" src="assets/trefoil.webp" width="1200" height="900" alt="A trefoil knot formed by rows of illuminated orange points." loading="lazy">
+        </div>
+        <figcaption>
+          <div aria-live="polite"><strong id="knot-name">Trefoil knot</strong><span>65,536 points · <a href="assets/knot.py" download>Python source</a></span></div>
+          <div class="knot-controls" role="group" aria-label="Knot winding parameters" hidden>
+            <button type="button" data-knot="trefoil" aria-label="Trefoil, winding 2 and 3" aria-pressed="true">2,3</button>
+            <button type="button" data-knot="cinquefoil" aria-label="Cinquefoil, winding 2 and 5" aria-pressed="false">2,5</button>
+            <button type="button" data-knot="three-four" aria-label="Torus knot, winding 3 and 4" aria-pressed="false">3,4</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="platforms"><div class="wrap platform-inner">
+    <span class="eyebrow">Runs on</span>
+    <ul aria-label="Supported backends"><li>CPU <small>LLVM</small></li><li>Metal <small>Apple</small></li><li>CUDA <small>NVIDIA</small></li><li>HIP <small>AMD</small></li><li>Level Zero <small>Intel</small></li></ul>
+  </div></div>
+  <section class="start section" id="start">
+    <div class="wrap split"><div class="section-copy"><p class="eyebrow"><span class="keyline"></span> Get started</p><h2>Try your first dataset.</h2><p>From a Tack checkout, use uv to install the dataset library and CPU backend. Then follow the first pipeline to turn a volume into a surface carrying its gradient field.</p></div>
+      <div class="install"><div class="terminal"><code>git clone https://github.com/Kitware/tack.git
+cd tack
+uv sync --extra cpu</code><button type="button" id="copy" hidden>Copy</button></div><span id="copy-status" role="status"></span><a class="text-link" href="https://kitware.github.io/tack/latest/install/">Installation guide</a> <a class="text-link" href="https://kitware.github.io/tack/latest/visualization/">Run the first dataset pipeline</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#main" aria-label="Tack home"><img src="assets/mark.svg" width="30" height="30" alt="">tack</a><span>Open source from Kitware</span><a href="https://github.com/Kitware/tack/blob/main/LICENSE">BSD 3-Clause</a><a href="https://github.com/Kitware/tack">GitHub</a></div></footer>
+</body></html>
