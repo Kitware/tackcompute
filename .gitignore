@@ -1,4 +1,2 @@
-# The buildless website's source lives in dist/.
-!dist/
-!dist/**
 __pycache__/
+.DS_Store

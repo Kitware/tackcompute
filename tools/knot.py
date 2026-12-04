@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) Kitware Inc.
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Sample a torus knot with Tack. Run with Python 3.11+ and tack-core[cpu]."""
 
 import argparse
