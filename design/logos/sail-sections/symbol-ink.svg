@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 88" role="img" aria-label="Tack · Sail sections">
+  <title>Tack · Sail sections</title>
+  <path fill="#172B32" d="M 65,4 C 63,18 65,30 70,40 Q 58,31 42,30 Q 55,19 65,4 Z" />
+  <path fill="#172B32" d="M 37,35 Q 58,36 74,48 Q 78,55 83,61 Q 56,46 24,47 Q 30,41 37,35 Z" />
+  <path fill="#172B32" d="M 18,53 Q 56,51 88,70 Q 92,75 97,80 C 65,71 33,70 3,77 Q 9,67 18,53 Z" />
+</svg>
