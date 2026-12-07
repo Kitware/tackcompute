@@ -219,3 +219,16 @@ footer span { margin-right: auto; color: #b8bcb8; }
 }
 .editor { color: var(--paper); }
 .perf-tables thead th[rowspan] { text-align: left; vertical-align: bottom; }
+
+/* Kitware's bars, as on vtk.org: links to Kitware above the header and below the footer. */
+.kitware-bar { background: #00529b; }
+.kitware-bar .wrap, .kitware-footer .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.kitware-bar .wrap { justify-content: flex-end; min-height: 30px; font-size: .8rem; font-weight: 600; }
+.kitware-bar a { color: #fff; }
+.kitware-bar a:hover { text-decoration: underline; }
+.kitware-footer { background: #0b0c0c; border-top: 1px solid #2a2d2d; }
+.kitware-footer .wrap { min-height: 52px; padding-block: 12px; font-size: .82rem; font-weight: 600; }
+.kitware-footer a { color: #8e918d; }
+.kitware-bar a + a::before, .kitware-footer a + a::before { content: "|"; display: inline-block; margin-right: 8px; text-decoration: none; }
+.kitware-bar a + a::before { color: rgba(255, 255, 255, .55); }
+.kitware-footer a + a::before { color: #4c4f4d; }
